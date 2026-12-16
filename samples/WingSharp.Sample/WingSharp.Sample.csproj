@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <AssemblyName>WingSharp.Sample</AssemblyName>
+    <RootNamespace>WingSharp.Sample</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WingCom.Eth\WingCom.Eth.csproj" />
+    <ProjectReference Include="..\..\src\Wing.Theme\Wing.Theme.csproj" />
+    <ProjectReference Include="..\..\src\WingCom.Serial\WingCom.Serial.csproj" />
+  </ItemGroup>
+
+</Project>

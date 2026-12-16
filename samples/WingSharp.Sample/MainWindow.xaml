@@ -1,0 +1,258 @@
+<Window x:Class="WingSharp.Sample.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:WingSharp.Sample"
+        Title="WingSharp · 예제" Width="1280" Height="820" MinWidth="1000" MinHeight="640"
+        WindowStartupLocation="CenterScreen" Style="{StaticResource Wing.Window}">
+
+    <Grid x:Name="Root" Background="{DynamicResource Wing.BackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ===== 1. 상단 바: 로고, 화면 전환, 다크 / 라이트 ===== -->
+        <Border Grid.Row="0" Background="{DynamicResource Wing.SurfaceBrush}" BorderBrush="{DynamicResource Wing.BorderBrush}" BorderThickness="0,0,0,1" Padding="24,12">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+                    <Border Width="34" Height="34" CornerRadius="{DynamicResource Wing.Radius}" Background="{DynamicResource Wing.PrimaryBrush}">
+                        <TextBlock Text="W" Foreground="White" FontWeight="ExtraBold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock FontSize="17" FontWeight="ExtraBold">
+                            <Run Text="WING" /><Run Text=".SHARP" Foreground="{DynamicResource Wing.AccentBrush}" />
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource Wing.Subtle}" Text="Windows GUI Sharp · WPF 유틸리티" />
+                    </StackPanel>
+                    <!-- 화면 전환 -->
+                    <Border Style="{StaticResource Wing.SegmentPanel}" Margin="28,0,0,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="PageTheme" GroupName="Page" Content="테마" Style="{StaticResource Wing.SegmentButton}" IsChecked="True" Checked="Page_Checked" />
+                            <RadioButton x:Name="PageEth" GroupName="Page" Content="이더넷" Style="{StaticResource Wing.SegmentButton}" Checked="Page_Checked" />
+                            <RadioButton x:Name="PageSerial" GroupName="Page" Content="시리얼" Style="{StaticResource Wing.SegmentButton}" Checked="Page_Checked" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- 컨트롤 테마: 다크 / 라이트 -->
+                    <Border Style="{StaticResource Wing.SegmentPanel}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="ModeDark" GroupName="Mode" Content="다크" Style="{StaticResource Wing.SegmentButton}" IsChecked="True" Checked="Mode_Checked" />
+                            <RadioButton x:Name="ModeLight" GroupName="Mode" Content="라이트" Style="{StaticResource Wing.SegmentButton}" Checked="Mode_Checked" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ===== 테마 미리보기 화면 ===== -->
+        <local:ThemePage x:Name="ThemeView" Grid.Row="1" Grid.RowSpan="2" />
+
+        <!-- ===== 시리얼 화면 ===== -->
+        <local:SerialPage x:Name="SerialView" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed" />
+
+        <!-- ===== 이더넷 화면 ===== -->
+        <Grid x:Name="EthView" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ===== 2. 히어로 배너: 상태 요약 ===== -->
+        <Border Grid.Row="0" Style="{StaticResource Wing.Hero}" Margin="24,20,24,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <Border Background="#26FFFFFF" CornerRadius="{DynamicResource Wing.Radius}" Padding="10,4" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#7DD3FC" Margin="0,0,7,0" />
+                            <TextBlock FontSize="11" FontWeight="SemiBold">
+                                <Run Text="WingCom.Eth · 컨트롤 테마" />
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="이더넷 통신 테스트 툴" FontSize="26" FontWeight="ExtraBold" Margin="0,12,0,6" />
+                    <TextBlock Text="TCP · UDP · UDS 서버와 클라이언트를 큐 기반 비동기로 열고, 송수신 로그를 실시간으로 확인합니다."
+                               Opacity="0.88" TextWrapping="Wrap" MaxWidth="620" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom">
+                    <local:StatTile x:Name="StatState" Label="상태" Value="대기" />
+                    <local:StatTile x:Name="StatSessions" Label="세션" Value="0" />
+                    <local:StatTile x:Name="StatRx" Label="수신" Value="0" />
+                    <local:StatTile x:Name="StatTx" Label="송신" Value="0" />
+                    <local:StatTile x:Name="StatQueue" Label="처리 대기" Value="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ===== 3. 본문: 설정 사이드바 + 로그 ===== -->
+        <Grid Grid.Row="1" Margin="24,20,24,24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="330" />
+                <ColumnDefinition Width="20" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 연결 설정 -->
+            <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <Border Style="{StaticResource Wing.Card}">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="연결 설정" Style="{StaticResource Wing.H2}" />
+                                <Border Style="{StaticResource Wing.Badge}" HorizontalAlignment="Right">
+                                    <TextBlock x:Name="ModeBadge" Text="TCP 서버" />
+                                </Border>
+                            </DockPanel>
+
+                            <TextBlock Text="프로토콜" Style="{StaticResource Wing.Label}" />
+                            <Border Style="{StaticResource Wing.SegmentPanel}" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="ProtoTcp" GroupName="Proto" Content="TCP" Style="{StaticResource Wing.SegmentButton}" IsChecked="True" Checked="Config_Changed" />
+                                    <RadioButton x:Name="ProtoUdp" GroupName="Proto" Content="UDP" Style="{StaticResource Wing.SegmentButton}" Checked="Config_Changed" />
+                                    <RadioButton x:Name="ProtoUds" GroupName="Proto" Content="UDS" Style="{StaticResource Wing.SegmentButton}" Checked="Config_Changed" />
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="역할" Style="{StaticResource Wing.Label}" Margin="0,14,0,6" />
+                            <Border Style="{StaticResource Wing.SegmentPanel}" HorizontalAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="RoleServer" GroupName="Role" Content="서버" Style="{StaticResource Wing.SegmentButton}" IsChecked="True" Checked="Config_Changed" />
+                                    <RadioButton x:Name="RoleClient" GroupName="Role" Content="클라이언트" Style="{StaticResource Wing.SegmentButton}" Checked="Config_Changed" />
+                                </StackPanel>
+                            </Border>
+
+                            <Grid x:Name="IpPanel" Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="90" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock x:Name="HostLabel" Text="바인딩 주소" Style="{StaticResource Wing.Label}" />
+                                    <TextBox x:Name="HostBox" Text="0.0.0.0" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="포트" Style="{StaticResource Wing.Label}" />
+                                    <TextBox x:Name="PortBox" Text="15000" />
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel x:Name="UdsPanel" Margin="0,14,0,0" Visibility="Collapsed">
+                                <TextBlock Text="소켓 파일 경로" Style="{StaticResource Wing.Label}" />
+                                <TextBox x:Name="UdsPathBox" />
+                            </StackPanel>
+
+                            <StackPanel x:Name="CodecPanel">
+                                <TextBlock Text="프레임 코덱" Style="{StaticResource Wing.Label}" Margin="0,14,0,6" />
+                                <Border Style="{StaticResource Wing.SegmentPanel}" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="CodecRaw" GroupName="Codec" Content="Raw" Style="{StaticResource Wing.SegmentButton}" />
+                                        <RadioButton x:Name="CodecCrLf" GroupName="Codec" Content="CR LF" Style="{StaticResource Wing.SegmentButton}" IsChecked="True" />
+                                        <RadioButton x:Name="CodecStx" GroupName="Codec" Content="STX/ETX" Style="{StaticResource Wing.SegmentButton}" />
+                                        <RadioButton x:Name="CodecLen" GroupName="Codec" Content="길이 헤더" Style="{StaticResource Wing.SegmentButton}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+
+                            <Grid Margin="0,14,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="처리 워커" Style="{StaticResource Wing.Label}" />
+                                    <TextBox x:Name="WorkersBox" Text="4" ToolTip="수신 큐를 동시에 처리하는 워커 수. 1 이면 순서 보장" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
+                                    <CheckBox x:Name="EchoSwitch" Style="{StaticResource Wing.Switch}" Content="받은 데이터 에코" IsChecked="True" Margin="0,0,0,8" />
+                                    <CheckBox x:Name="ReconnectSwitch" Style="{StaticResource Wing.Switch}" Content="자동 재연결" IsChecked="True" />
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Margin="0,20,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="10" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Button x:Name="StartButton" Content="시작" Style="{StaticResource Wing.PrimaryButton}" Click="StartButton_Click" />
+                                <Button x:Name="StopButton" Grid.Column="2" Content="중지" Click="StopButton_Click" IsEnabled="False" />
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Wing.Card}" Margin="0,16,0,0">
+                        <StackPanel>
+                            <DockPanel Margin="0,0,0,10">
+                                <TextBlock Text="접속 세션" Style="{StaticResource Wing.H2}" />
+                                <TextBlock x:Name="SessionHint" Style="{StaticResource Wing.Subtle}" Text="서버 모드에서 표시" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <ListBox x:Name="SessionList" MinHeight="60" MaxHeight="180">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <Ellipse Width="7" Height="7" Fill="{DynamicResource Wing.SuccessBrush}" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                            <TextBlock Text="{Binding}" FontFamily="{StaticResource Wing.MonoFontFamily}" FontSize="12" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 통신 로그 -->
+            <Border Grid.Column="2" Style="{StaticResource Wing.Card}" Padding="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <DockPanel Margin="18,14,14,10">
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                            <TextBlock Text="통신 로그" Style="{StaticResource Wing.H2}" VerticalAlignment="Center" />
+                            <Border Style="{StaticResource Wing.Badge}" Margin="8,0,0,0">
+                                <TextBlock x:Name="LogCount" Text="0" />
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Border Style="{StaticResource Wing.SegmentPanel}">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="ViewText" GroupName="View" Content="TEXT" Style="{StaticResource Wing.SegmentButton}" IsChecked="True" />
+                                    <RadioButton x:Name="ViewHex" GroupName="View" Content="HEX" Style="{StaticResource Wing.SegmentButton}" />
+                                </StackPanel>
+                            </Border>
+                            <Button Content="지우기" Style="{StaticResource Wing.GhostButton}" Margin="6,0,0,0" Click="ClearLog_Click" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <Border Grid.Row="1" BorderBrush="{DynamicResource Wing.BorderBrush}" BorderThickness="0,1">
+                        <ListBox x:Name="LogList" Padding="8,6" ItemTemplate="{StaticResource LogEntryTemplate}" />
+                    </Border>
+
+                    <Grid Grid.Row="2" Margin="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="SendBox" Text="HELLO WING" KeyDown="SendBox_KeyDown" FontFamily="{StaticResource Wing.MonoFontFamily}" />
+                        <CheckBox x:Name="SendHex" Grid.Column="1" Content="HEX" Margin="12,0" VerticalAlignment="Center" ToolTip="예: 02 41 42 03" />
+                        <Button x:Name="SendButton" Grid.Column="2" Content="보내기" Style="{StaticResource Wing.PrimaryButton}" Padding="22,7" Click="SendButton_Click" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+        </Grid>
+    </Grid>
+</Window>

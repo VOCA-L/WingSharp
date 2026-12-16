@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 외부 테스트 프레임워크 없이 동작하는 콘솔 테스트. 실제 COM 포트 대신 가상 케이블(루프백)로 시험합니다. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WingCom.Serial\WingCom.Serial.csproj" />
+  </ItemGroup>
+
+</Project>

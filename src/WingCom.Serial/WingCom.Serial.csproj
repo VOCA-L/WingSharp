@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WingCom.Serial</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <Description>시리얼(COM) 포트를 큐 기반 비동기로 다루는 통신 라이브러리. WingCom.Eth 와 같은 코덱·워커 구조를 씁니다.</Description>
+    <PackageTags>serial;rs232;rs485;com;async</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 시리얼 포트는 .NET 기본 프레임워크에 없어서 Microsoft 공식 패키지 하나만 사용합니다. -->
+    <PackageReference Include="System.IO.Ports" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 프레임 코덱(IFrameCodec)과 HexUtil 을 이더넷과 함께 씁니다. -->
+    <ProjectReference Include="..\WingCom.Eth\WingCom.Eth.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WingCom.Serial.Tests" />
+  </ItemGroup>
+
+</Project>

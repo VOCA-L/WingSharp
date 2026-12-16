@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WingCom.Eth</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <Description>TCP / UDP / Unix Domain Socket 서버·클라이언트를 큐 기반 비동기로 다루는 이더넷 통신 라이브러리 (외부 의존성 없음)</Description>
+    <PackageTags>tcp;udp;uds;socket;ethernet;async</PackageTags>
+  </PropertyGroup>
+
+</Project>

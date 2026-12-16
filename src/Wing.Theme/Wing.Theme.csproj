@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>Wing.Theme</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <Description>제어·테스트 화면용 WPF 컨트롤 테마. 다크/라이트를 실행 중에 바꿀 수 있습니다 (외부 의존성 없음).</Description>
+    <PackageTags>wpf;theme;dark-mode</PackageTags>
+  </PropertyGroup>
+
+</Project>
