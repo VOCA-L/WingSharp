@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:WingSharp.Sample"
         Title="WingSharp · 예제" Width="1280" Height="820" MinWidth="1000" MinHeight="640"
-        WindowStartupLocation="CenterScreen" Style="{StaticResource Wing.Window}">
+        WindowStartupLocation="CenterScreen" Icon="/Assets/wingsharp.ico" Style="{StaticResource Wing.Window}">
 
     <Grid x:Name="Root" Background="{DynamicResource Wing.BackgroundBrush}">
         <Grid.RowDefinitions>
@@ -17,7 +17,7 @@
             <DockPanel LastChildFill="False">
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
                     <Border Width="34" Height="34" CornerRadius="{DynamicResource Wing.Radius}" Background="{DynamicResource Wing.PrimaryBrush}">
-                        <TextBlock Text="W" Foreground="White" FontWeight="ExtraBold" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Image Source="/Assets/wingsharp-logo-white.png" Width="28" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
                         <TextBlock FontSize="17" FontWeight="ExtraBold">

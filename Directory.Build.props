@@ -14,5 +14,12 @@
     <Copyright>Copyright (c) VOCA-L</Copyright>
     <RepositoryUrl>https://github.com/VOCA-L/WingSharp</RepositoryUrl>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/VOCA-L/WingSharp</PackageProjectUrl>
+    <!-- NuGet 패키지 아이콘: assets/icon.png (256x256 정사각형 로고) -->
+    <PackageIcon>icon.png</PackageIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)assets\icon.png" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 </Project>

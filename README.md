@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/wingsharp-logo-640.png" alt="WingSharp logo" width="320" />
+</p>
+
 # Wing#
 
 C# Utility Library

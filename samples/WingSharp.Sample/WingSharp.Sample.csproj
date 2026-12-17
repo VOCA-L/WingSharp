@@ -7,7 +7,15 @@
     <IsPackable>false</IsPackable>
     <AssemblyName>WingSharp.Sample</AssemblyName>
     <RootNamespace>WingSharp.Sample</RootNamespace>
+    <!-- exe 파일 아이콘 -->
+    <ApplicationIcon>..\..\assets\wingsharp.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 창 아이콘과 상단 바 로고 (저장소 루트 assets 폴더의 파일을 링크) -->
+    <Resource Include="..\..\assets\wingsharp.ico" Link="Assets\wingsharp.ico" />
+    <Resource Include="..\..\assets\wingsharp-logo-white.png" Link="Assets\wingsharp-logo-white.png" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\WingCom.Core\WingCom.Core.csproj" />
