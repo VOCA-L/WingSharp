@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WingCom.Core</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <Description>WingCom.Serial 과 WingCom.Eth 가 함께 쓰는 공용 부분: 프레임 코덱(IFrameCodec 등)과 HexUtil (외부 의존성 없음)</Description>
+    <PackageTags>framing;codec;hex;serial;ethernet</PackageTags>
+  </PropertyGroup>
+
+</Project>

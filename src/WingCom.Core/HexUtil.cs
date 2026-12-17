@@ -1,4 +1,4 @@
-namespace WingCom.Eth;
+namespace WingCom.Core;
 
 /// <summary>바이트 배열과 "0A 1B FF" 형식 16진 문자열 사이의 변환.</summary>
 public static class HexUtil

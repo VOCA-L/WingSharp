@@ -1,5 +1,5 @@
 using System.Text;
-using WingCom.Eth;
+using WingCom.Core;
 
 namespace WingCom.Serial;
 

@@ -4,6 +4,10 @@ C# Utility Library
 
 **Win**dows **G**UI **Sharp**(C#)
 
+## WingCom.Core
+
+WingCom.Serial · WingCom.Eth 공용 패키지 (프레임 코덱, HexUtil)
+
 ## WingCom.Serial
 
 윈도우 시리얼 통신용 패키지

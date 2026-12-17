@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Wing.Theme/Wing.Theme.csproj" />
+    <Project Path="src/WingCom.Core/WingCom.Core.csproj" />
     <Project Path="src/WingCom.Eth/WingCom.Eth.csproj" />
     <Project Path="src/WingCom.Serial/WingCom.Serial.csproj" />
   </Folder>

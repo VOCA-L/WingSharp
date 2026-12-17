@@ -5,7 +5,7 @@
     <RootNamespace>WingCom.Serial</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
-    <Description>시리얼(COM) 포트를 큐 기반 비동기로 다루는 통신 라이브러리. WingCom.Eth 와 같은 코덱·워커 구조를 씁니다.</Description>
+    <Description>시리얼(COM) 포트를 큐 기반 비동기로 다루는 통신 라이브러리. WingCom.Core 의 코덱을 WingCom.Eth 와 함께 씁니다.</Description>
     <PackageTags>serial;rs232;rs485;com;async</PackageTags>
   </PropertyGroup>
 
@@ -15,8 +15,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- 프레임 코덱(IFrameCodec)과 HexUtil 을 이더넷과 함께 씁니다. -->
-    <ProjectReference Include="..\WingCom.Eth\WingCom.Eth.csproj" />
+    <!-- 프레임 코덱(IFrameCodec)과 HexUtil 은 공용 라이브러리 WingCom.Core 에 있습니다. -->
+    <ProjectReference Include="..\WingCom.Core\WingCom.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

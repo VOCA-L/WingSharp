@@ -1,5 +1,5 @@
 using System.Text;
-using WingCom.Eth;
+using WingCom.Core;
 
 namespace WingSharp.Sample;
 

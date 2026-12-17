@@ -1,6 +1,6 @@
 using System.IO.Ports;
 using System.Threading.Channels;
-using WingCom.Eth.Codecs;
+using WingCom.Core.Codecs;
 
 namespace WingCom.Serial;
 

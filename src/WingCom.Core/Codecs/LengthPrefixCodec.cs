@@ -1,6 +1,6 @@
 using System.Buffers.Binary;
 
-namespace WingCom.Eth.Codecs;
+namespace WingCom.Core.Codecs;
 
 /// <summary>앞에 길이 헤더(1/2/4 바이트)가 붙는 메시지.</summary>
 public sealed class LengthPrefixCodec : IFrameCodec

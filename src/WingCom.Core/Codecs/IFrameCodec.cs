@@ -1,7 +1,7 @@
-namespace WingCom.Eth.Codecs;
+namespace WingCom.Core.Codecs;
 
 /// <summary>
-/// 바이트 스트림(TCP/UDS)을 메시지(프레임) 단위로 자르고, 보낼 때 프레임을 만드는 규칙.
+/// 바이트 스트림(시리얼·TCP·UDS)을 메시지(프레임) 단위로 자르고, 보낼 때 프레임을 만드는 규칙.
 /// 구현은 상태를 갖지 않아야 하며 여러 연결이 같은 인스턴스를 동시에 써도 안전해야 합니다.
 /// </summary>
 public interface IFrameCodec

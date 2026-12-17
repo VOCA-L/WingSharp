@@ -1,4 +1,4 @@
-namespace WingCom.Eth.Codecs;
+namespace WingCom.Core.Codecs;
 
 /// <summary>
 /// 시작 바이트와 끝 바이트로 감싼 메시지 (예: STX 0x02 ... ETX 0x03). 장비 프로토콜에서 흔한 형식입니다.

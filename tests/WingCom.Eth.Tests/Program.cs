@@ -3,7 +3,8 @@ using System.Diagnostics;
 using System.Net;
 using System.Text;
 using WingCom.Eth;
-using WingCom.Eth.Codecs;
+using WingCom.Core;
+using WingCom.Core.Codecs;
 
 // 아주 작은 테스트 러너: 이름과 비동기 함수 목록을 차례로 실행한다.
 var tests = new (string Name, Func<Task> Body)[]

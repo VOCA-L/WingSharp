@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Text;
-using WingCom.Eth.Codecs;
+using WingCom.Core.Codecs;
 using WingCom.Serial;
 
 var tests = new (string Name, Func<Task> Body)[]

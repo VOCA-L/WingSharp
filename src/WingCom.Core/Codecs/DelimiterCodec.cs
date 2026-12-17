@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace WingCom.Eth.Codecs;
+namespace WingCom.Core.Codecs;
 
 /// <summary>구분자(예: CR LF)로 끝나는 메시지. 보낼 때 구분자를 붙이고, 받을 때 구분자를 떼어냅니다.</summary>
 public sealed class DelimiterCodec : IFrameCodec

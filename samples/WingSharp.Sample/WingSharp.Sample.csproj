@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\WingCom.Core\WingCom.Core.csproj" />
     <ProjectReference Include="..\..\src\WingCom.Eth\WingCom.Eth.csproj" />
     <ProjectReference Include="..\..\src\Wing.Theme\Wing.Theme.csproj" />
     <ProjectReference Include="..\..\src\WingCom.Serial\WingCom.Serial.csproj" />

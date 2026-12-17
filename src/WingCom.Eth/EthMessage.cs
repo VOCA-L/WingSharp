@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using WingCom.Core;
 
 namespace WingCom.Eth;
 

@@ -1,7 +1,7 @@
 using System.Net;
 using System.Net.Sockets;
 using System.Threading.Channels;
-using WingCom.Eth.Codecs;
+using WingCom.Core.Codecs;
 
 namespace WingCom.Eth;
 

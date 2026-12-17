@@ -1,5 +1,5 @@
 using System.IO.Ports;
-using WingCom.Eth.Codecs;
+using WingCom.Core.Codecs;
 
 namespace WingCom.Serial;
 

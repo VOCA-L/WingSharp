@@ -9,4 +9,9 @@
     <PackageTags>tcp;udp;uds;socket;ethernet;async</PackageTags>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- 프레임 코덱(IFrameCodec)과 HexUtil 은 공용 라이브러리 WingCom.Core 에 있습니다. -->
+    <ProjectReference Include="..\WingCom.Core\WingCom.Core.csproj" />
+  </ItemGroup>
+
 </Project>

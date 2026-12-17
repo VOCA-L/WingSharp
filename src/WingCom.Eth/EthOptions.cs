@@ -1,4 +1,4 @@
-using WingCom.Eth.Codecs;
+using WingCom.Core.Codecs;
 
 namespace WingCom.Eth;
 

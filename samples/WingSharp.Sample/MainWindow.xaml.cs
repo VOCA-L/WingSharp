@@ -11,7 +11,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Wing.Theme;
 using WingCom.Eth;
-using WingCom.Eth.Codecs;
+using WingCom.Core;
+using WingCom.Core.Codecs;
 
 namespace WingSharp.Sample;
 

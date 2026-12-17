@@ -6,8 +6,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
-using WingCom.Eth;
-using WingCom.Eth.Codecs;
+using WingCom.Core;
+using WingCom.Core.Codecs;
 using WingCom.Serial;
 
 namespace WingSharp.Sample;
