@@ -1,4 +1,4 @@
-# WingSharp
+# Wing#
 
 C# Utility Library
 
@@ -15,3 +15,5 @@ C# Utility Library
 ## Wing.Theme
 
 적용가능한 테마
+* 다크 모드
+* 라이트 모드
